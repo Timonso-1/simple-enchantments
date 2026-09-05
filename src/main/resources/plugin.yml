@@ -1,0 +1,8 @@
+name: simple-enchantments
+version: '${version}'
+
+main: de.timonso.simpleEnchantments.PaperMain
+api-version: '26.2'
+load: POSTWORLD
+
+authors: [ Timonso ]
