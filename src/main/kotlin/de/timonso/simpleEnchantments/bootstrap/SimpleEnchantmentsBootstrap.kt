@@ -5,9 +5,12 @@ import io.papermc.paper.plugin.bootstrap.PluginBootstrap
 import io.papermc.paper.registry.event.RegistryEvents
 import io.papermc.paper.registry.keys.EnchantmentKeys
 import de.timonso.simpleEnchantments.enchantment.Enchantments
+import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
+import io.papermc.paper.registry.RegistryKey
 
 class SimpleEnchantmentsBootstrap : PluginBootstrap {
     override fun bootstrap(context: BootstrapContext) {
+
         context.lifecycleManager.registerEventHandler(RegistryEvents.ENCHANTMENT.compose()) { event ->
             Enchantments.ALL.forEach { ench ->
                 event.registry().register(EnchantmentKeys.create(ench.key)) { b ->
@@ -19,6 +22,18 @@ class SimpleEnchantmentsBootstrap : PluginBootstrap {
                         .minimumCost(ench.rarity.minCost)
                         .maximumCost(ench.rarity.maxCost)
                         .activeSlots(ench.activeSlots)
+                }
+            }
+        }
+
+        context.lifecycleManager.registerEventHandler(
+            LifecycleEvents.TAGS.postFlatten(RegistryKey.ENCHANTMENT)
+        ) { event ->
+            val registrar = event.registrar()
+            Enchantments.ALL.forEach { ench ->
+                val typed = EnchantmentKeys.create(ench.key)
+                ench.tags.forEach { tag ->
+                    registrar.addToTag(tag, setOf(typed))
                 }
             }
         }

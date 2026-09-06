@@ -18,6 +18,10 @@ interface SimpleEnchantment {
     val maxLevel: Int
     val supportedItems: TagKey<ItemType>
     val activeSlots: List<EquipmentSlotGroup>
+    val kind: Kind get() = rarity.defaultKind
+    val sources: Set<Source> get() = rarity.defaultSources
+    val tags: List<TagKey<Enchantment>>
+        get() = sources.map { it.tag } + kind.tag
 }
 
 val SimpleEnchantment.bukkit: Enchantment
