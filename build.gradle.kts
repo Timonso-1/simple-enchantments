@@ -13,7 +13,6 @@ repositories {
 dependencies {
     compileOnly("io.papermc.paper:paper-api:26.2.build.+")
     implementation("org.jetbrains.kotlin:kotlin-stdlib-jdk8")
-    implementation("dev.jorel:commandapi-kotlin-paper:12.0.0")
     compileOnly("com.github.retrooper:packetevents-spigot:2.13.0")
 }
 

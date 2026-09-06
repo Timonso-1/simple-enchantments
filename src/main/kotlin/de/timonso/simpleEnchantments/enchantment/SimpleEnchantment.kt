@@ -15,7 +15,7 @@ import org.bukkit.inventory.ItemType
 
 interface SimpleEnchantment {
     val key: Key
-    val displayName: Component
+    val name: String
     val description: Component
     val rarity: Rarity
     val maxLevel: Int
@@ -25,6 +25,8 @@ interface SimpleEnchantment {
     val sources: Set<Source> get() = rarity.defaultSources
     val tags: List<TagKey<Enchantment>>
         get() = sources.map { it.tag } + kind.tag
+    val displayName: Component
+        get() = Component.text(name, rarity.color)
 }
 
 val SimpleEnchantment.bukkit: Enchantment

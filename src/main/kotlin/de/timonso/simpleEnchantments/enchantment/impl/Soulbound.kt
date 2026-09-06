@@ -6,7 +6,6 @@ import de.timonso.simpleEnchantments.enchantment.levelOf
 import io.papermc.paper.registry.keys.tags.ItemTypeTagKeys
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.Component
-import net.kyori.adventure.text.format.NamedTextColor
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.entity.PlayerDeathEvent
@@ -15,8 +14,8 @@ import org.bukkit.inventory.EquipmentSlotGroup
 object Soulbound : SimpleEnchantment, Listener {
 
     override val key = Key.key("simple-enchantments", "soulbound")
-    override val displayName = Component.text("Soulbound", NamedTextColor.GOLD)
-    override val description = Component.text("Das Item bleibt nach dem Tod im Inventar.")
+    override val name = "Soulbound"
+    override val description = Component.text("Du behältst das Item beim Tod.")
     override val rarity = Rarity.LEGENDARY
     override val maxLevel = 1
     override val supportedItems = ItemTypeTagKeys.ENCHANTABLE_DURABILITY
