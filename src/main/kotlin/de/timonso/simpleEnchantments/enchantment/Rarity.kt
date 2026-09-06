@@ -20,12 +20,12 @@ enum class Rarity(
         Kind.NORMAL, setOf(Source.TRADED_EQUIPMENT),
         NamedTextColor.GREEN,
     ),
-    RARE(
+    EPIC(
         5, 2,
         EnchantmentRegistryEntry.EnchantmentCost.of(8, 10),
         EnchantmentRegistryEntry.EnchantmentCost.of(58, 10),
         Kind.NORMAL, setOf(Source.MOB_EQUIPMENT),
-        NamedTextColor.AQUA,
+        NamedTextColor.DARK_PURPLE,
     ),
     MYTHIC(
         2, 4,
