@@ -15,9 +15,9 @@ import org.bukkit.inventory.EquipmentSlotGroup
 object Soulbound : SimpleEnchantment, Listener {
 
     override val key = Key.key("simple-enchantments", "soulbound")
-    override val displayName = Component.text("Seelengebunden", NamedTextColor.LIGHT_PURPLE)
-    override val description = Component.text("Das Item bleibt beim Tod in deinem Inventar.")
-    override val rarity = Rarity.VERY_RARE
+    override val displayName = Component.text("Soulbound", NamedTextColor.GOLD)
+    override val description = Component.text("Das Item bleibt nach dem Tod im Inventar.")
+    override val rarity = Rarity.LEGENDARY
     override val maxLevel = 1
     override val supportedItems = ItemTypeTagKeys.ENCHANTABLE_DURABILITY
     override val activeSlots = listOf(EquipmentSlotGroup.ANY)

@@ -16,19 +16,19 @@ enum class Rarity(
         EnchantmentRegistryEntry.EnchantmentCost.of(55, 8),
         Kind.NORMAL, setOf(Source.ENCHANTING_TABLE),
     ),
-    UNCOMMON(
+    RARE(
         5, 2,
         EnchantmentRegistryEntry.EnchantmentCost.of(8, 10),
         EnchantmentRegistryEntry.EnchantmentCost.of(58, 10),
         Kind.NORMAL, setOf(Source.ENCHANTING_TABLE),
     ),
-    RARE(
+    MYTHIC(
         2, 4,
         EnchantmentRegistryEntry.EnchantmentCost.of(12, 12),
         EnchantmentRegistryEntry.EnchantmentCost.of(62, 12),
         Kind.NORMAL, setOf(Source.ENCHANTING_TABLE, Source.LOOT),
     ),
-    VERY_RARE(
+    LEGENDARY(
         1, 8,
         EnchantmentRegistryEntry.EnchantmentCost.of(16, 14),
         EnchantmentRegistryEntry.EnchantmentCost.of(66, 14),

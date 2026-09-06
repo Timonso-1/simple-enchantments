@@ -6,3 +6,9 @@ bootstrapper: de.timonso.simpleEnchantments.bootstrap.SimpleEnchantmentsBootstra
 api-version: '26.2'
 
 authors: [ Timonso ]
+dependencies:
+  server:
+    packetevents:
+      load: BEFORE
+      required: true
+      join-classpath: true
