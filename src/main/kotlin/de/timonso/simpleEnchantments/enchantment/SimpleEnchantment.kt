@@ -6,6 +6,7 @@ import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.Component
 import io.papermc.paper.registry.RegistryAccess
 import io.papermc.paper.registry.RegistryKey
+import io.papermc.paper.registry.TypedKey
 import net.kyori.adventure.text.format.NamedTextColor
 import net.kyori.adventure.text.format.TextDecoration
 import org.bukkit.enchantments.Enchantment
@@ -25,6 +26,7 @@ interface SimpleEnchantment {
     val sources: Set<Source> get() = rarity.defaultSources
     val tags: List<TagKey<Enchantment>>
         get() = sources.map { it.tag } + kind.tag
+    val exclusiveWith: List<TypedKey<Enchantment>> get() = emptyList()
     val displayName: Component
         get() = Component.text(name, rarity.color)
 }

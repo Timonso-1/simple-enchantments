@@ -7,6 +7,7 @@ import io.papermc.paper.registry.keys.EnchantmentKeys
 import de.timonso.simpleEnchantments.enchantment.Enchantments
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents
 import io.papermc.paper.registry.RegistryKey
+import io.papermc.paper.registry.set.RegistrySet
 
 class SimpleEnchantmentsBootstrap : PluginBootstrap {
     override fun bootstrap(context: BootstrapContext) {
@@ -22,6 +23,9 @@ class SimpleEnchantmentsBootstrap : PluginBootstrap {
                         .minimumCost(ench.rarity.minCost)
                         .maximumCost(ench.rarity.maxCost)
                         .activeSlots(ench.activeSlots)
+                        .exclusiveWith(
+                            RegistrySet.keySet(RegistryKey.ENCHANTMENT, ench.exclusiveWith)
+                        )
                 }
             }
         }

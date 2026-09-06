@@ -10,9 +10,9 @@ class PaperMain : JavaPlugin() {
 
     override fun onEnable() {
         val listeners = Enchantments.ALL.filterIsInstance<Listener>()
+        PaperListenerManager(this).registerAll()
         PacketEvents.getAPI().eventManager.registerListener(EnchantmentLoreListener)
         listeners.forEach { server.pluginManager.registerEvents(it, this) }
-        logger.info("${Enchantments.ALL.size} Enchantments, ${listeners.size} Listeners registered.")
     }
 
     override fun onDisable() {
