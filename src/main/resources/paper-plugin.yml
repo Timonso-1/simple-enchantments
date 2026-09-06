@@ -2,7 +2,7 @@ name: simple-enchantments
 version: '${version}'
 
 main: de.timonso.simpleEnchantments.PaperMain
+bootstrapper: de.timonso.simpleEnchantments.bootstrap.SimpleEnchantmentsBootstrap
 api-version: '26.2'
-load: POSTWORLD
 
 authors: [ Timonso ]
