@@ -16,7 +16,6 @@ object SoulboundImpl : SimpleEnchantment {
     override fun description(level: Int) = listOf(
         Component.text("Du behältst das Item beim Tod.", NamedTextColor.DARK_GRAY)
     )
-
     override val rarity = Rarity.LEGENDARY
     override val maxLevel = 1
     override val supportedItems = ItemTypeTagKeys.ENCHANTABLE_DURABILITY

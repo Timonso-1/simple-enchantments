@@ -16,7 +16,6 @@ object EmberForgeImpl : SimpleEnchantment {
     override fun description(level: Int) = listOf(
         Component.text("Schmilzt abgebaute Erze direkt.", NamedTextColor.DARK_GRAY)
     )
-
     override val rarity = Rarity.EPIC
     override val maxLevel = 1
     override val supportedItems = ItemTypeTagKeys.PICKAXES
