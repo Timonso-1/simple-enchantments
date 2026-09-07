@@ -7,11 +7,16 @@ import com.github.retrooper.packetevents.protocol.packettype.PacketType
 import com.github.retrooper.packetevents.protocol.player.Equipment
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityEquipment
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerMerchantOffers
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetCursorItem
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetPlayerInventory
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetSlot
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerWindowItems
+import de.timonso.simpleEnchantments.enchantment.Enchantable
 import de.timonso.simpleEnchantments.enchantment.Enchantments
+import de.timonso.simpleEnchantments.enchantment.VanillaEnchantment
 import de.timonso.simpleEnchantments.enchantment.allEnchantments
 import de.timonso.simpleEnchantments.enchantment.loreLines
+import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.format.TextDecoration
 import io.github.retrooper.packetevents.util.SpigotConversionUtil
 import io.papermc.paper.datacomponent.DataComponentTypes
@@ -20,6 +25,10 @@ import io.papermc.paper.datacomponent.item.TooltipDisplay
 import com.github.retrooper.packetevents.protocol.item.ItemStack as PeItemStack
 
 object EnchantmentLoreListener : PacketListenerAbstract(PacketListenerPriority.NORMAL) {
+
+    private val known: Map<Key, Enchantable> by lazy {
+        (Enchantments.ALL + VanillaEnchantment.entries).associateBy { it.key }
+    }
 
     override fun onPacketSend(event: PacketSendEvent) {
         when (event.packetType) {
@@ -30,12 +39,33 @@ object EnchantmentLoreListener : PacketListenerAbstract(PacketListenerPriority.N
                 event.markForReEncode(true)
             }
 
+            PacketType.Play.Server.SET_CURSOR_ITEM -> {
+                val wrapper = WrapperPlayServerSetCursorItem(event)
+                wrapper.stack = decorate(wrapper.stack) ?: return
+                event.markForReEncode(true)
+            }
+
+            PacketType.Play.Server.SET_PLAYER_INVENTORY -> {
+                val wrapper = WrapperPlayServerSetPlayerInventory(event)
+                wrapper.stack = decorate(wrapper.stack) ?: return
+                event.markForReEncode(true)
+            }
+
             PacketType.Play.Server.WINDOW_ITEMS -> {
                 val wrapper = WrapperPlayServerWindowItems(event)
                 var changed = false
+
                 val items = wrapper.items.map { item ->
                     decorate(item)?.also { changed = true } ?: item
                 }
+
+                wrapper.carriedItem.orElse(null)?.let { carried ->
+                    decorate(carried)?.let {
+                        wrapper.setCarriedItem(it)
+                        changed = true
+                    }
+                }
+
                 if (!changed) return
                 wrapper.items = items
                 event.markForReEncode(true)
@@ -75,13 +105,12 @@ object EnchantmentLoreListener : PacketListenerAbstract(PacketListenerPriority.N
 
         val bukkit = SpigotConversionUtil.toBukkitItemStack(peItem)
         val all = bukkit.allEnchantments()
-        val mine = Enchantments.ALL.associateBy { it.key }
 
-        if (all.keys.none { mine.containsKey(it.key()) }) return null
+        if (all.keys.none { known.containsKey(it.key()) }) return null
 
         val withDescription = all.size < 5
         val lines = all.flatMap { (ench, level) ->
-            mine[ench.key()]?.loreLines(level, withDescription)
+            known[ench.key()]?.loreLines(level, withDescription)
                 ?: listOf(ench.displayName(level).decoration(TextDecoration.ITALIC, false))
         }
 
